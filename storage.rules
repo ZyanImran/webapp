@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+
+    match /products/{fileName} {
+      allow read: if isVerifiedUser();
+      allow write: if isVerifiedUser() && isValidImageUpload();
+    }
+
+    match /categories/{fileName} {
+      allow read: if isVerifiedUser();
+      allow write: if isVerifiedUser() && isValidImageUpload();
+    }
+
+    match /branding/{fileName} {
+      allow read: if isVerifiedUser();
+      allow write: if isVerifiedUser() && isValidImageUpload();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

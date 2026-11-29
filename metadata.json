@@ -1,0 +1,6 @@
+{
+  "name": "Smart Grocery Shop Management System",
+  "description": "Production-grade grocery shop management platform with POS billing, inventory ledger, supplier purchases, financial reporting, and role-based access control powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
